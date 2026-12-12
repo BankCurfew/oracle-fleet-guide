@@ -2,7 +2,7 @@
 
 ## Overview
 
-- **What it does**: Professional insurance advisory toolkit for Financial Advisors (FAs) at AIA Thailand. Provides fast premium quotation (iQuick), detailed financial planning (iPlan), multi-product comparison (iCompare), UnitLink investment simulation (iLink), portfolio management with gap analysis, Financial Health Check (FHC), lead tracking, digital application form, agent training hub (iProcess with calendar/materials/exam/checklist), Hall of Fame recognition system (MDRT/COT/TOT awards + weekly performance tracking), and agent recruitment pipeline (iRecruit with public join form + prospect portal) -- all via a PWA.
+- **What it does**: Professional insurance advisory toolkit for Financial Advisors (FAs) at AIA Thailand. Provides fast premium quotation (iPremium, เดิมชื่อ iQuick, T5233), detailed financial planning (iPlan), multi-product comparison (iCompare), UnitLink investment simulation (iLink), portfolio management with gap analysis, Financial Health Check (FHC), lead tracking, digital application form, agent training hub (iProcess with calendar/materials/exam/checklist), Hall of Fame recognition system (MDRT/COT/TOT awards + weekly performance tracking), and agent recruitment pipeline (iRecruit with public join form + prospect portal) -- all via a PWA.
 - **Who uses it**: Financial Advisors (authenticated), Agency Leaders (team management + performance entry), admin users (20+ config tabs), unauthenticated users (Basic Quick Mode for quick/plan/compare), shared proposal viewers (public links, no auth), and recruitment prospects (public join form + portal).
 - **Where it runs**: Production at `tools.iagencyaia.com`, staging at `staging.fatools.pages.dev`; `fatools.vuttipipat.com` is being retired (T2546), do not use (all Cloudflare Pages). Backend on Supabase project `hztjrqlxrdsmxbkxojqg` (iAgencyAIA org).
 
@@ -101,7 +101,7 @@ iagencyaiafatools/
 │   │   └── UnitLinkSimulator.tsx   # Standalone UnitLink simulator
 │   │
 │   ├── components/                 # 398 files
-│   │   ├── quickmode/              # iQuick fast quotation (17 files)
+│   │   ├── quickmode/              # iPremium fast quotation (code folder name kept)
 │   │   ├── planmode/               # iPlan detailed planning (23 files)
 │   │   ├── comparemode/            # iCompare multi-product (10 files)
 │   │   ├── unitlink/               # UnitLink simulator (14 files)
@@ -342,7 +342,7 @@ All at `https://<project>.supabase.co/functions/v1/<name>`
 | `/team-dashboard` | TeamDashboard | AL | Team stats, alerts, training overview |
 | `/simulator` | UnitLinkSimulator | FA | Standalone UnitLink projection |
 | `/analyzepolicy` | AnalyzePolicy | FA | Portfolio gap analysis |
-| `/iquick/:token` | SharedProposal | Public | Public iQuick view |
+| `/ipremium/:token` | SharedProposal | Public | Public iPremium view (old `/iquick/:token` → 301 to `/ipremium/`, route kept) |
 | `/iplan/:token` | SharedProposal | Public | Public iPlan view |
 | `/icompare/:token` | SharedProposal | Public | Public iCompare view |
 | `/ilink/:token` | SharedProposal | Public | Public iLink view |
@@ -424,7 +424,7 @@ Flow: Push to main → auto-deploy to BOTH CF Pages projects.
 
 ### What's Working
 
-- All 8 quotation modes operational (iQuick, iPlan, iCompare, iLink, iCheck/FHC, Portfolio, Leads, Application)
+- All 8 quotation modes operational (iPremium, iPlan, iCompare, iLink, iCheck/FHC, Portfolio, Leads, Application)
 - 117 insurance products with premium data
 - Vitality + special discount engines
 - Public shared proposal links (SSoT persistence -- comparePolicyYearData saved at share time, zero DB re-queries)

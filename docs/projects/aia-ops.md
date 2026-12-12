@@ -20,7 +20,7 @@
 | **Customer Channel** | LINE Messaging API | Customer-facing chat (reply + push tokens) |
 | **LINE Relay** | `localhost:3200` (PM2: aia-line) | Message relay bridge |
 | **Knowledge Base** | Supabase PostgreSQL + pgvector | 832 KB chunks, BGE-M3 embeddings, product data |
-| **Proposal Engine** | FA Tools API (`tools.iagencyaia.com`) | iQuick/iPlan/iCompare/iLink/iApplication |
+| **Proposal Engine** | FA Tools API (`tools.iagencyaia.com`) | iPremium (เดิมชื่อ iQuick, T5233)/iPlan/iCompare/iLink/iApplication |
 | **CRM** | Supabase tables (line_customers, line_tags, line_user_tags) | Customer profiles, tagging, follow-up tracking |
 | **Chat Log** | Supabase (bot_chat_log) | Full conversation history |
 | **Team Relay** | Discord API via Wingman-Oracle | #customer-sale, #customer-service channels |
@@ -159,7 +159,7 @@ Phase 5-9: Logging + Follow-up
 
 | Tool | Mode | When Used | Creates Link? |
 |------|------|-----------|---------------|
-| **iQuick** | quick | Single product price inquiry | Yes (token) |
+| **iPremium** | quick | Single product price inquiry | Yes (token) |
 | **iPlan** | plan | Full policy + riders + projection | Yes (token) — **core job** |
 | **iCompare** | compare | Side-by-side 2-4 plans | Yes (token) |
 | **iLink** | unitlink | Unit Linked projection (Issara Plus/Smart Select) | Yes (token) |
@@ -357,7 +357,7 @@ curl -s -X POST http://localhost:3200/api/aia-reply \
 ### What's Working
 - LINE customer chat (reply + push tokens)
 - KB search (832 chunks, BGE-M3 embeddings)
-- FA Tools proposal creation (iQuick, iPlan, iCompare)
+- FA Tools proposal creation (iPremium, iPlan, iCompare)
 - Flex message templates (10 standard layouts)
 - Follow-up scheduling (8-step nurture)
 - CRM tagging system
